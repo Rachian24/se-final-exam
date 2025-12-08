@@ -19,8 +19,7 @@ public class Pet extends AbstractPet
      * @param cost The cost of the pet
      * @param gender The {@link Gender} of the cat
      */
-    public Pet(PetType petType, BigDecimal cost, Gender gender)
-    {
+    public Pet(PetType petType, BigDecimal cost, Gender gender) {
         this(petType, cost, gender, 0);
      }
 
@@ -48,8 +47,7 @@ public class Pet extends AbstractPet
         return this.gender;
     }
 
-    public BigDecimal getCost()
-    {
+    public BigDecimal getCost() {
         return this.cost;
     }
 
@@ -68,10 +66,8 @@ public class Pet extends AbstractPet
     }
 
     @Override
-    public String toString()
-    {
-        if(this.getPetStoreId() == 0)
-        {
+    public String toString() {
+        if(this.getPetStoreId() == 0) {
             return "The type of pet is " + this.petType + "!\n" +
                     "The "+ this.petType + " gender is " + this.gender + "!\n" +
                     "The "+ this.petType + " cost is $" + this.cost + "!\n";

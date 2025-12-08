@@ -57,8 +57,8 @@ public class CatTests {
 
     @Test
     @Order(2)
-    @DisplayName("Cat Gender Test FeMale")
-    public void genderTestFeMale()
+    @DisplayName("Cat Gender Test Female")
+    public void genderTestFemale()
     {
         actualCat = new Cat(AnimalType.WILD, Skin.UNKNOWN,Gender.FEMALE, Breed.UNKNOWN);
         assertEquals(Gender.FEMALE, actualCat.getGender(), "Expecting Female Gender!");

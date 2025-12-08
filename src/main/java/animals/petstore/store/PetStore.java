@@ -52,16 +52,14 @@ public class PetStore
      * Constructor used for unit testing
      * @param addPet - used to add item to the default list without using addInventory.
      */
-    public void initAddDuplicateItem(Pet addPet)
-    {
+    public void initAddDuplicateItem(Pet addPet) {
         this.init();
         this.addPetInventoryItem(addPet);
     }
     /**
      * Print the inventory left in the pets for sale list
      */
-    public void printInventory()
-    {
+    public void printInventory() {
         Consumer<Pet> action = System.out::println;
         List sortedPets = this.petsForSale.stream()
                 .sorted(Comparator.comparing(Pet::getPetType))
@@ -78,8 +76,7 @@ public class PetStore
      * @throws PetNotFoundSaleException if the pet is not in any store
      */
     public Pet soldPetItem(Pet soldPet) throws DuplicatePetStoreRecordException, PetNotFoundSaleException {
-        if (soldPet.getPetStoreId()==0)
-        {
+        if (soldPet.getPetStoreId()==0) {
             throw new PetNotFoundSaleException("The Pet is not part of the pet store!!");
         }
         else if (soldPet instanceof Dog)
@@ -164,8 +161,7 @@ public class PetStore
                         && (p.getPetStoreId() == soldCat.getPetStoreId())))
                 .collect(Collectors.toList());
 
-        if (catPets.size()==1)
-        {
+        if (catPets.size()==1) {
             return (Cat) catPets.get(0);
         }
         else {

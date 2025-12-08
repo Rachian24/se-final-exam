@@ -1,9 +1,11 @@
 package tests;
 
 import animals.AnimalType;
+import animals.petstore.pet.Pet;
 import animals.petstore.pet.attributes.Breed;
 import animals.petstore.pet.attributes.Gender;
 import animals.petstore.pet.attributes.Skin;
+import animals.petstore.pet.types.Bird;
 import animals.petstore.pet.types.Cat;
 import animals.petstore.pet.types.Dog;
 import animals.petstore.store.DuplicatePetStoreRecordException;
@@ -129,5 +131,17 @@ public class PetStoreTest
     {
         assertTrue(Numbers.isEven(number));
     }
+/* End of original tests from Source
+/
+/
+/ Start of new tests for added coverage
+*/
+@Test
+@DisplayName("Cost Constructor Test")
+void getCost() {
+    BigDecimal expectedCost = new BigDecimal(999.99);
+
+    Bird bird = new Bird(AnimalType.FARM, Skin.FEATHERS, Gender.FEMALE, Breed.DUCK, expectedCost,5);
+}
 
 }
