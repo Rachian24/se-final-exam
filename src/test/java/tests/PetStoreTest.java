@@ -136,6 +136,8 @@ public class PetStoreTest
 /
 / Start of new tests for added coverage
 */
+
+// getCost constructor test
 @Test
 @DisplayName("Cost Constructor Test")
 void getCost() {
@@ -143,5 +145,25 @@ void getCost() {
 
     Bird bird = new Bird(AnimalType.FARM, Skin.FEATHERS, Gender.FEMALE, Breed.DUCK, expectedCost,5);
 }
+    @Test
+    @DisplayName("To String Test")
+    void testToString() {
+        Bird bird = new Bird(
+                AnimalType.WILD,
+                Skin.FEATHERS,
+                Gender.FEMALE,
+                Breed.ROBIN
+        );
 
+            String result = bird.toString();
+
+            assertTrue(result.contains("WILD"));
+            assertTrue(result.contains("ROBIN"));
+            assertTrue(result.contains("true"));
+            assertTrue(result.contains("Chirp"));
+            assertTrue(result.contains("2"));
+
+    }
 }
+
+
